@@ -252,6 +252,7 @@ namespace RD_AAOW
 		private const byte ffdStatsBase = 6;
 
 		// Псевдонимы ТС ПИоТ
+		// https://честныйзнак.рф/upload/Реестр_технических_средств_получения_информации_о_товаре.pdf
 		private const string tspiAliases =
 			"ABCDEFGHIJKLMNOPQRSTUVWXYZ" +
 			"abcdefghijklmnopqrstuvwxyz";
@@ -274,8 +275,8 @@ namespace RD_AAOW
 			StringReader SR = new StringReader (buf);
 
 			// Карта индексов ТС ПИоТ
-			List<char> tsMapNames = [];
-			List<byte[]> tsMapIndexes = [];
+			/*List<char> tsMapNames = [];
+			List<byte[]> tsMapIndexes = [];*/
 			List<string[]> tspiValues = [];
 
 			string str;
@@ -284,7 +285,7 @@ namespace RD_AAOW
 			while (!string.IsNullOrWhiteSpace (str = SR.ReadLine ()))
 				tspiValues.Add (str.Split (splitter, StringSplitOptions.RemoveEmptyEntries));
 
-			char[] numbersSplitter = [' '];
+			/*char[] numbersSplitter = [' '];
 			while (!string.IsNullOrWhiteSpace (str = SR.ReadLine ()))
 				{
 				string[] map = str.Split (splitter, StringSplitOptions.RemoveEmptyEntries);
@@ -296,7 +297,7 @@ namespace RD_AAOW
 					numbersB.Add (byte.Parse (numbersS[n]));
 
 				tsMapIndexes.Add (numbersB.ToArray ());
-				}
+				}*/
 
 			SR.Close ();
 
@@ -497,19 +498,15 @@ namespace RD_AAOW
 						break;
 
 					default:
-						/*int tsMapIdx = tsMapNames.IndexOf (values[2][5]);
-						byte[] tsIndexes = tsMapIndexes[tsMapIdx];*/
-
 						string tsLine = "";
 						for (int t = 0; t < values[fieldTSPI].Length; t++)
 							{
 							int idx = tspiAliases.IndexOf (values[fieldTSPI][t]);
 							string tsName = tspiValues[idx][1];
-							/*int left = tsName.IndexOf ('\t');*/
 
 							if (values[fieldTSPI].Length > 1)
 								tsLine += (RDLocale.RN + "    ");
-							tsLine += tsName /*.Substring (left + 1)*/;
+							tsLine += tsName;
 							}
 
 						serialTSPI.Add (tsLine);
@@ -812,7 +809,7 @@ namespace RD_AAOW
 				{
 				uint tsPart = 100 * registryStats[statsSupportTSPI] / registryStats[ffdStatsBase + 3];
 
-#if ANDROID
+				/*if ANDROID
 				string res = "Моделей ККТ в реестре ФНС" + RDLocale.RN +
 					"(на " + RDGenerics.BuildDateTime + "): " +
 					registryStats[statsTotal].ToString () + RDLocale.RNRN;
@@ -834,29 +831,29 @@ namespace RD_AAOW
 					registryStats[statsExcluded];
 				res += RDLocale.RN + "Подлежат исключению " + RDLocale.RN +
 					"с 1 сентября 2027 года: " + registryStats[statsDontSupport12];
-#else
-				string res = "\tМоделей ККТ в реестре ФНС" + RDLocale.RN +
-					"\t(на " + RDGenerics.BuildDateTime + "):\t" +
+				else*/
+				string res = "Моделей ККТ в реестре ФНС" + RDLocale.RN +
+					"(на " + RDGenerics.BuildDateTime + "): " +
 					registryStats[statsTotal].ToString () + RDLocale.RNRN;
-				res += "\tИз них поддерживают:" + RDLocale.RN;
+				res += "Из них поддерживают:" + RDLocale.RN;
 
 				for (int i = 0; i < ffdNames.Length; i++)
-					res += "\t  ФФД " + ffdNames[i] + ":  \t\t" +
+					res += "  ФФД " + ffdNames[i] + ": " +
 						registryStats[ffdStatsBase + i].ToString () + RDLocale.RN;
 
-				res += "\t    из них имеют ТС ПИоТ:\t" +
+				res += "    из них имеют ТС ПИоТ: " +
 					registryStats[statsSupportTSPI].ToString () + " (" +
 					tsPart.ToString () + "%)" + RDLocale.RN;
 
-				res += RDLocale.RN + "\tИзвестно сигнатур ЗН:\t" +
+				res += RDLocale.RN + "Известно сигнатур ЗН: " +
 					registryStats[statsKnownSignatures] + RDLocale.RN;
-				res += "\t  из них – точно:\t\t" + registryStats[statsPreciseSignatures] + RDLocale.RN;
+				res += "  из них – точно: " + registryStats[statsPreciseSignatures] + RDLocale.RN;
 
-				res += RDLocale.RN + "\tИсключены из реестра:\t" +
+				res += RDLocale.RN + "Исключены из реестра: " +
 					registryStats[statsExcluded];
-				res += RDLocale.RN + "\tПодлежат исключению " + RDLocale.RN +
-					"\tс 1 сентября 2027 года:\t" + registryStats[statsDontSupport12];
-#endif
+				res += RDLocale.RN + "Подлежат исключению " + RDLocale.RN +
+					"с 1 сентября 2027 года: " + registryStats[statsDontSupport12];
+				/*endif*/
 
 				return res;
 				}
