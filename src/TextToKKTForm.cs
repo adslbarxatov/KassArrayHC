@@ -362,13 +362,12 @@ namespace RD_AAOW
 
 			if (ExtendedMode.Checked)
 				{
-				RDInterface.MessageBox (RDMessageFlags.Error /*| RDMessageFlags.LockSmallSize*/,
-					AppSettings.ExtendedModeMessage);
+				RDInterface.MessageBox (RDMessageFlags.ExtraWarning, AppSettings.ExtendedModeMessage);
 				AppSettings.EnableExtendedMode = true;
 				}
 			else
 				{
-				RDInterface.MessageBox (RDMessageFlags.Question | RDMessageFlags.CenterText /*| RDMessageFlags.LockSmallSize*/,
+				RDInterface.MessageBox (RDMessageFlags.Question | RDMessageFlags.CenterText,
 					AppSettings.NoExtendedModeMessage);
 				AppSettings.EnableExtendedMode = false;
 				}
@@ -690,8 +689,7 @@ namespace RD_AAOW
 		private void TextToConvertClear_Click (object sender, EventArgs e)
 			{
 			TMSet (false);
-			RDMessageButtons res = RDInterface.MessageBox (RDMessageFlags.Question |
-				RDMessageFlags.CenterText /*| RDMessageFlags.LockSmallSize*/,
+			RDMessageButtons res = RDInterface.MessageBox (RDMessageFlags.Question | RDMessageFlags.CenterText,
 				"Вы хотите удалить все сохранённые строки или только текущую?", "Текущую", "Все",
 				RDLocale.GetDefaultText (RDLDefaultTexts.Button_Cancel));
 			TMSet (true);
@@ -1266,7 +1264,7 @@ namespace RD_AAOW
 			catch
 				{
 				TMSet (false);
-				RDInterface.MessageBox (RDMessageFlags.Warning | RDMessageFlags.CenterText /*| RDMessageFlags.LockSmallSize*/,
+				RDInterface.MessageBox (RDMessageFlags.Warning | RDMessageFlags.CenterText,
 					"Выбранный файл недоступен или не является поддерживаемым файлом изображения");
 				TMSet (true);
 

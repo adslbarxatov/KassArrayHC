@@ -326,7 +326,6 @@ namespace RD_AAOW
 			{
 			get
 				{
-				/*if ANDROID
 				string res = "Моделей ФН в реестре ФНС" + RDLocale.RN +
 					"(на " + RDGenerics.BuildDateTime + "): " +
 					registryStats[0].ToString () + RDLocale.RN;
@@ -337,18 +336,6 @@ namespace RD_AAOW
 					registryStats[2].ToString () + RDLocale.RN;
 				res += "  из них – точно: " + registryStats[3] + RDLocale.RN;
 				res += "  из них чтение доступно для: " + registryStats[4];
-				else*/
-				string res = "Моделей ФН в реестре ФНС" + RDLocale.RN +
-					"(на " + RDGenerics.BuildDateTime + "): " +
-					registryStats[0].ToString () + RDLocale.RN;
-				res += "  из них – на 36 месяцев: " +
-					registryStats[1].ToString () + RDLocale.RNRN;
-
-				res += "Известно сигнатур ЗН: " +
-					registryStats[2].ToString () + RDLocale.RN;
-				res += "  из них – точно: " + registryStats[3] + RDLocale.RN;
-				res += "  из них чтение доступно для: " + registryStats[4];
-				/*endif*/
 
 				return res;
 				}
